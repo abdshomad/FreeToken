@@ -16,12 +16,15 @@ import time
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 
+import freetoken.env  # noqa: F401
 from .version import DAEMON_VERSION
 
 logger = logging.getLogger("freetoken.daemon")
 
-DEFAULT_PORT = 1900  # distinct from the serve default (1919)
-DEFAULT_SERVE_PORT = 1919
+DEFAULT_HOST = os.environ.get("HOST", "127.0.0.1")
+DEFAULT_PORT = int(os.environ.get("PORT", 1900))  # distinct from the serve default (1919)
+DEFAULT_SERVE_PORT = int(os.environ.get("SERVE_PORT", os.environ.get("PORT", 1919)))
+
 
 
 def _default_state_dir() -> str:
@@ -45,7 +48,7 @@ def _build_parser(prog: str) -> argparse.ArgumentParser:
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    p.add_argument("--host", default="127.0.0.1", help="Control-plane bind host (default loopback)")
+    p.add_argument("--host", default=DEFAULT_HOST, help="Control-plane bind host (default loopback)")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"Control port (default {DEFAULT_PORT})")
     p.add_argument("--state-dir", default=_default_state_dir(), help="Lock/pidfile/log directory")
     p.add_argument("--token", default=os.environ.get("FREETOKEN_DAEMON_TOKEN"), help="Optional X-FT-Token shared secret")

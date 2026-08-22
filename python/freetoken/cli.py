@@ -4,6 +4,8 @@ import sys
 from collections.abc import Sequence
 from typing import TextIO
 
+import freetoken.env  # noqa: F401
+
 
 def _print_help(file: TextIO) -> None:
     print(

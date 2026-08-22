@@ -10,8 +10,10 @@ import urllib.request
 from collections.abc import Sequence
 from typing import Any
 
+import freetoken.env  # noqa: F401
 
-DEFAULT_BASE_URL = "http://127.0.0.1:1919"
+DEFAULT_BASE_URL = os.environ.get("FREETOKEN_HOST", f"http://127.0.0.1:{os.environ.get('PORT', 1919)}")
+
 # (CLI dest, pool, rebuild body key). moe/mamba are slot counts and pass straight through;
 # kv/swa are typed in TOKENS -- the unit `cache status` reports them in -- and are rounded up
 # to the pool's own page unit against the live geometry before they go on the wire.

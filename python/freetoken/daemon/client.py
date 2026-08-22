@@ -16,8 +16,11 @@ import urllib.request
 from collections.abc import Sequence
 from typing import Any
 
-DEFAULT_URL = "http://127.0.0.1:1900"
+import freetoken.env  # noqa: F401
+
+DEFAULT_URL = os.environ.get("FREETOKEN_DAEMON_URL", f"http://127.0.0.1:{os.environ.get('PORT', 1900)}")
 DEFAULT_TIMEOUT = 10.0
+
 # prepare-stop (15s transport budget) + default SIGTERM grace (10s) + reap wait (10s),
 # with enough HTTP scheduling slack that a valid lifecycle transaction does not look failed.
 DEFAULT_LIFECYCLE_TIMEOUT = 40.0

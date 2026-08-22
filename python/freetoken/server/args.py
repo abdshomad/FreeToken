@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import List, Tuple
 
 import torch
+import freetoken.env  # noqa: F401
 from freetoken.distributed import DistributedInfo
 from freetoken.scheduler import SchedulerConfig
 from freetoken.utils import init_logger
@@ -13,8 +14,9 @@ from freetoken.utils import init_logger
 
 @dataclass(frozen=True)
 class ServerArgs(SchedulerConfig):
-    server_host: str = "127.0.0.1"
-    server_port: int = 1919
+    server_host: str = os.environ.get("HOST", "127.0.0.1")
+    server_port: int = int(os.environ.get("PORT", 1919))
+
     num_tokenizer: int = 0
     silent_output: bool = False
     # The terminal shell is attached to this server (ft shell --model / ft serve --shell-mode).

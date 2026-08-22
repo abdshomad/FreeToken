@@ -5,6 +5,92 @@ from functools import partial
 from typing import Callable, Generic, TypeVar
 
 
+def load_dotenv(dotenv_path: str | None = None) -> None:
+    """Load key-value pairs from a .env file into os.environ if not already set.
+
+    Stdlib-only implementation so it remains strictly torch-free and safe for the daemon.
+    """
+    if dotenv_path is None:
+        cwd_env = os.path.join(os.getcwd(), ".env")
+        if os.path.isfile(cwd_env):
+            dotenv_path = cwd_env
+        else:
+            repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            repo_env = os.path.join(repo_root, ".env")
+            if os.path.isfile(repo_env):
+                dotenv_path = repo_env
+
+    if not dotenv_path or not os.path.isfile(dotenv_path):
+        return
+
+    try:
+        with open(dotenv_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip()
+                if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+                    val = val[1:-1]
+                if key and key not in os.environ:
+                    os.environ[key] = val
+    except Exception:
+        pass
+
+
+def load_secrets(secrets_dir: str | None = None) -> None:
+    """Load secrets from .secrets/ directory (e.g. HF_TOKEN file or key-value files).
+
+    Stdlib-only implementation.
+    """
+    if secrets_dir is None:
+        candidates = [
+            os.path.join(os.getcwd(), ".secrets"),
+            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".secrets"),
+        ]
+        for candidate in candidates:
+            if os.path.isdir(candidate):
+                secrets_dir = candidate
+                break
+
+    if not secrets_dir or not os.path.isdir(secrets_dir):
+        return
+
+    try:
+        # Check specific HF token file names
+        for hf_name in ("HF_TOKEN", "hf_token", "HUGGING_FACE_HUB_TOKEN"):
+            token_path = os.path.join(secrets_dir, hf_name)
+            if os.path.isfile(token_path):
+                with open(token_path, "r", encoding="utf-8") as f:
+                    token = f.read().strip()
+                if token:
+                    if "HF_TOKEN" not in os.environ:
+                        os.environ["HF_TOKEN"] = token
+                    if "HUGGING_FACE_HUB_TOKEN" not in os.environ:
+                        os.environ["HUGGING_FACE_HUB_TOKEN"] = token
+
+        # Check any files or .env files in .secrets/
+        for fname in os.listdir(secrets_dir):
+            fpath = os.path.join(secrets_dir, fname)
+            if os.path.isfile(fpath):
+                if fname.endswith(".env") or fname == ".env":
+                    load_dotenv(fpath)
+                elif fname.isupper() and fname not in os.environ:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        val = f.read().strip()
+                    if val and "\n" not in val and "=" not in val:
+                        os.environ[fname] = val
+    except Exception:
+        pass
+
+
+# Auto-load .env and .secrets before reading ENV variables
+load_dotenv()
+load_secrets()
+
+
 class BaseEnv:
     def _init(self, name: str) -> None:
         raise NotImplementedError

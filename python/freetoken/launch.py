@@ -14,9 +14,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
+import freetoken.env  # noqa: F401
 
-DEFAULT_SERVER = "http://127.0.0.1:1919"
+DEFAULT_SERVER = os.environ.get("FREETOKEN_HOST", f"http://127.0.0.1:{os.environ.get('PORT', 1919)}")
 CODEX_PROFILE = "freetoken-launch"
+
 CODEX_PROVIDER_NAME = "FreeToken"
 CODEX_CATALOG_NAME = "freetoken-model.json"
 CODEX_PROVIDER_API_KEY_ENV = "FREETOKEN_API_KEY"
