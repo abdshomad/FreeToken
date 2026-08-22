@@ -9,11 +9,11 @@ if [ -f "$REPO_ROOT/.venv/bin/activate" ]; then
 fi
 
 PORT="${PORT:-4012}"
-MODEL="zai-org/GLM-5.2-NVFP4"
+MODEL="nvidia/Gemma-4-26B-A4B-NVFP4"
 if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
     MODEL="$1"
     shift
 fi
 
-echo "==> Starting FreeToken server for $MODEL on port $PORT..."
-exec ft serve --model "$MODEL" --port "$PORT" --moe-cache-auto "$@"
+echo "==> Starting FreeToken server for $MODEL on port $PORT (2x L40, TP=2)..."
+exec python "$REPO_ROOT/scripts/demo/l40-2x/demo-l40-2x.py" serve --model "$MODEL" --port "$PORT" --tp-size 2 "$@"

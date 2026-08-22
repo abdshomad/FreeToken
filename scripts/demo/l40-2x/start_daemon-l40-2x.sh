@@ -11,4 +11,4 @@ fi
 PORT="${PORT:-4012}"
 
 echo "==> Starting FreeToken daemon on port $PORT..."
-exec ft daemon --port "$PORT" "$@"
+exec python "$REPO_ROOT/scripts/demo/l40-2x/demo-l40-2x.py" daemon --port "$PORT" "$@"

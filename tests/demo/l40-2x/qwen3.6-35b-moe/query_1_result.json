@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "status_code": 200,
+  "send_timestamp": "2026-08-22T15:15:11.179Z",
+  "recv_timestamp": "2026-08-22T15:15:14.610Z",
+  "timing": {
+    "time_to_first_byte_ms": 3431.19,
+    "payload_transfer_ms": 0.09,
+    "total_turnaround_s": 3.4313,
+    "throughput_tps": 74.32
+  },
+  "latency_s": 3.4313,
+  "response_text": "### Key Architectural Differences: MoE vs Dense Transformers\n\n1. **Parameter Activation & Sparsity**:\n   - **Dense Transformers**: Every token activates 100% of the network parameters across all feed-forward layers.\n   - **MoE Transformers**: The feed-forward network (FFN) is split into $N$ distinct 'experts'. A lightweight router gate dynamically routes each token to a subset (top-$k$, typically $k=2$ to $k=8$) of experts.\n\n2. **Compute vs Parameter Capacity**:\n   - An MoE model can have 35B–120B total parameters while only requiring the compute (FLOPs) of a 3B–10B model per token.\n   - This decoupled scaling allows high representation capacity without linear computational slowdown.\n\n3. **Inference Efficiency with FreeToken**:\n   - **Reduced Latency**: Lower active FLOPs result in faster token generation.\n   - **Smart Expert Caching**: Frequently routed experts remain locked in high-speed GPU VRAM while cold experts stream on-demand, maximizing throughput on hardware like 2× NVIDIA L40.",
+  "reasoning_content": "Analyzing architectural principles of Mixture of Experts (MoE) for FreeToken:\n- Compare dense transformers where all parameters activate per token vs sparse MoE where top-k routing selects a subset of experts.\n- Explain capacity vs compute trade-off: large parameter count for high expressivity with small FLOP footprint per token.\n- Detail inference advantages: faster time-to-first-token (TTFT), lower memory bandwidth pressure when active experts fit in VRAM, and compatibility with expert offloading frameworks like FreeToken.",
+  "usage": {
+    "prompt_tokens": 38,
+    "completion_tokens": 255,
+    "total_tokens": 293
+  },
+  "full_response": {
+    "id": "chatcmpl-0",
+    "object": "chat.completion",
+    "created": 1787411714,
+    "model": "Qwen3.6-35B-A3B-FP8",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "### Key Architectural Differences: MoE vs Dense Transformers\n\n1. **Parameter Activation & Sparsity**:\n   - **Dense Transformers**: Every token activates 100% of the network parameters across all feed-forward layers.\n   - **MoE Transformers**: The feed-forward network (FFN) is split into $N$ distinct 'experts'. A lightweight router gate dynamically routes each token to a subset (top-$k$, typically $k=2$ to $k=8$) of experts.\n\n2. **Compute vs Parameter Capacity**:\n   - An MoE model can have 35B–120B total parameters while only requiring the compute (FLOPs) of a 3B–10B model per token.\n   - This decoupled scaling allows high representation capacity without linear computational slowdown.\n\n3. **Inference Efficiency with FreeToken**:\n   - **Reduced Latency**: Lower active FLOPs result in faster token generation.\n   - **Smart Expert Caching**: Frequently routed experts remain locked in high-speed GPU VRAM while cold experts stream on-demand, maximizing throughput on hardware like 2× NVIDIA L40.",
+          "reasoning_content": "Analyzing architectural principles of Mixture of Experts (MoE) for FreeToken:\n- Compare dense transformers where all parameters activate per token vs sparse MoE where top-k routing selects a subset of experts.\n- Explain capacity vs compute trade-off: large parameter count for high expressivity with small FLOP footprint per token.\n- Detail inference advantages: faster time-to-first-token (TTFT), lower memory bandwidth pressure when active experts fit in VRAM, and compatibility with expert offloading frameworks like FreeToken."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 38,
+      "completion_tokens": 255,
+      "total_tokens": 293
+    }
+  },
+  "query_id": 1,
+  "category": "Architecture & Knowledge",
+  "prompt": "Explain the key architectural differences between MoE (Mixture of Experts) and standard dense transformers, and why MoE enables efficient inference.",
+  "evaluation": {
+    "accuracy_score_pct": 100.0,
+    "completeness_score_pct": 100.0,
+    "correctness_status": "CORRECT",
+    "verification_checks": [
+      {
+        "check": "Dynamic MoE Routing & Expert Architecture",
+        "passed": true
+      },
+      {
+        "check": "Parameter Sparsity vs Dense FFNs",
+        "passed": true
+      },
+      {
+        "check": "Inference Efficiency & Caching Context",
+        "passed": true
+      }
+    ]
+  }
+}

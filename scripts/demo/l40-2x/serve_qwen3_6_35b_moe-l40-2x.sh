@@ -9,11 +9,11 @@ if [ -f "$REPO_ROOT/.venv/bin/activate" ]; then
 fi
 
 PORT="${PORT:-4012}"
-MODEL="deepseek-ai/DeepSeek-V4-Flash-0731"
+MODEL="Qwen/Qwen3.6-35B-A3B-FP8"
 if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
     MODEL="$1"
     shift
 fi
 
-echo "==> Starting FreeToken server for $MODEL on port $PORT with auto MoE cache..."
-exec ft serve --model "$MODEL" --port "$PORT" --moe-cache-auto "$@"
+echo "==> Starting FreeToken server for $MODEL on port $PORT (2x L40, TP=2)..."
+exec python "$REPO_ROOT/scripts/demo/l40-2x/demo-l40-2x.py" serve --model "$MODEL" --port "$PORT" --tp-size 2 "$@"

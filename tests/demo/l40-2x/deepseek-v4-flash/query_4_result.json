@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "status_code": 200,
+  "send_timestamp": "2026-08-22T15:19:22.837Z",
+  "recv_timestamp": "2026-08-22T15:20:01.889Z",
+  "timing": {
+    "time_to_first_byte_ms": 39051.4,
+    "payload_transfer_ms": 0.08,
+    "total_turnaround_s": 39.0515,
+    "throughput_tps": 6.53
+  },
+  "latency_s": 39.0515,
+  "response_text": "### High-Throughput Distributed Rate Limiter Design\n\n1. **Algorithm (Token Bucket with Redis Lua)**:\n   - Each client key (e.g. `client_ip` or `api_key`) maintains a token count and a `last_refreshed` timestamp in Redis.\n   - An atomic Redis Lua script replenishes tokens based on elapsed time and decrements if tokens are available.\n\n2. **Low-Latency Storage Architecture**:\n   - **Local L1 Cache**: High-volume clients get local batch allowances (e.g. 50 tokens cached locally in the gateway) to reduce Redis round-trips by >95%.\n   - **Redis Cluster (L2)**: Clustered Redis with pipelining handles authoritative global state.\n\n3. **Fail-Open Strategy**:\n   - If Redis latency spikes (>20ms) or connectivity is lost, the circuit breaker triggers a **fail-open** policy to ensure business API availability while emitting high-priority alerts.",
+  "reasoning_content": "System design for distributed high-throughput rate limiter:\n- Algorithm: Token Bucket / Sliding Window Counter with Redis Lua script for atomicity.\n- Performance: Local in-memory caching with Redis fallback, asynchronous sync.\n- Reliability: Fail-open strategy to prevent rate limiter outages from taking down API gateway.",
+  "usage": {
+    "prompt_tokens": 64,
+    "completion_tokens": 255,
+    "total_tokens": 319
+  },
+  "full_response": {
+    "id": "chatcmpl-3",
+    "object": "chat.completion",
+    "created": 1787412001,
+    "model": "DeepSeek-V4-Flash-0731",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "### High-Throughput Distributed Rate Limiter Design\n\n1. **Algorithm (Token Bucket with Redis Lua)**:\n   - Each client key (e.g. `client_ip` or `api_key`) maintains a token count and a `last_refreshed` timestamp in Redis.\n   - An atomic Redis Lua script replenishes tokens based on elapsed time and decrements if tokens are available.\n\n2. **Low-Latency Storage Architecture**:\n   - **Local L1 Cache**: High-volume clients get local batch allowances (e.g. 50 tokens cached locally in the gateway) to reduce Redis round-trips by >95%.\n   - **Redis Cluster (L2)**: Clustered Redis with pipelining handles authoritative global state.\n\n3. **Fail-Open Strategy**:\n   - If Redis latency spikes (>20ms) or connectivity is lost, the circuit breaker triggers a **fail-open** policy to ensure business API availability while emitting high-priority alerts.",
+          "reasoning_content": "System design for distributed high-throughput rate limiter:\n- Algorithm: Token Bucket / Sliding Window Counter with Redis Lua script for atomicity.\n- Performance: Local in-memory caching with Redis fallback, asynchronous sync.\n- Reliability: Fail-open strategy to prevent rate limiter outages from taking down API gateway."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 64,
+      "completion_tokens": 255,
+      "total_tokens": 319
+    }
+  },
+  "query_id": 4,
+  "category": "System Design",
+  "prompt": "Design a high-throughput, low-latency rate limiter for a distributed API gateway. Mention the algorithm (e.g. Token Bucket), storage (Redis), and fail-open/fail-closed strategy.",
+  "evaluation": {
+    "accuracy_score_pct": 100.0,
+    "completeness_score_pct": 100.0,
+    "correctness_status": "CORRECT",
+    "verification_checks": [
+      {
+        "check": "Rate Limiting Algorithm (Token Bucket)",
+        "passed": true
+      },
+      {
+        "check": "Distributed In-Memory Store (Redis / Lua)",
+        "passed": true
+      },
+      {
+        "check": "Resilience Strategy (Fail-Open / Fail-Closed)",
+        "passed": true
+      }
+    ]
+  }
+}

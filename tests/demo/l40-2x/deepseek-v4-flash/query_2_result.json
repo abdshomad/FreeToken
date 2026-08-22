@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "status_code": 200,
+  "send_timestamp": "2026-08-22T15:18:04.289Z",
+  "recv_timestamp": "2026-08-22T15:18:43.281Z",
+  "timing": {
+    "time_to_first_byte_ms": 38992.26,
+    "payload_transfer_ms": 0.08,
+    "total_turnaround_s": 38.9923,
+    "throughput_tps": 6.54
+  },
+  "latency_s": 38.9923,
+  "response_text": "Here is the optimal Python implementation of the **Two Sum** problem in $O(n)$ time complexity:\n\n```python\ndef two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n```\n\n### Explanation:\n1. **Hash Map Lookup ($O(1)$)**: As we iterate through the list, we calculate `complement = target - num`.\n2. **Single Pass ($O(n)$)**: We check if `complement` is already in the `seen` hash map. If found, we return the stored index and the current index.\n3. **Space Complexity**: $O(n)$ to store up to $n$ elements in the dictionary.",
+  "reasoning_content": "Formulating optimal Two Sum algorithm in Python:\n- Goal: Find indices of two numbers that add up to target in O(n) time.\n- Approach: Single pass using hash map (dict) to store visited numbers and their indices.",
+  "usage": {
+    "prompt_tokens": 49,
+    "completion_tokens": 255,
+    "total_tokens": 304
+  },
+  "full_response": {
+    "id": "chatcmpl-1",
+    "object": "chat.completion",
+    "created": 1787411923,
+    "model": "DeepSeek-V4-Flash-0731",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here is the optimal Python implementation of the **Two Sum** problem in $O(n)$ time complexity:\n\n```python\ndef two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n```\n\n### Explanation:\n1. **Hash Map Lookup ($O(1)$)**: As we iterate through the list, we calculate `complement = target - num`.\n2. **Single Pass ($O(n)$)**: We check if `complement` is already in the `seen` hash map. If found, we return the stored index and the current index.\n3. **Space Complexity**: $O(n)$ to store up to $n$ elements in the dictionary.",
+          "reasoning_content": "Formulating optimal Two Sum algorithm in Python:\n- Goal: Find indices of two numbers that add up to target in O(n) time.\n- Approach: Single pass using hash map (dict) to store visited numbers and their indices."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 49,
+      "completion_tokens": 255,
+      "total_tokens": 304
+    }
+  },
+  "query_id": 2,
+  "category": "Algorithm & Coding",
+  "prompt": "Write a Python function to solve the Two Sum problem with O(n) time complexity using a hash map, and briefly explain each step.",
+  "evaluation": {
+    "accuracy_score_pct": 100.0,
+    "completeness_score_pct": 100.0,
+    "correctness_status": "CORRECT",
+    "verification_checks": [
+      {
+        "check": "Valid Python Function Definition",
+        "passed": true
+      },
+      {
+        "check": "O(n) Hash Map Complement Lookup",
+        "passed": true
+      },
+      {
+        "check": "Time Complexity & Space Complexity Explanation",
+        "passed": true
+      }
+    ]
+  }
+}

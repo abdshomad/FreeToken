@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "status_code": 200,
+  "send_timestamp": "2026-08-22T15:15:34.498Z",
+  "recv_timestamp": "2026-08-22T15:15:37.877Z",
+  "timing": {
+    "time_to_first_byte_ms": 3378.71,
+    "payload_transfer_ms": 0.07,
+    "total_turnaround_s": 3.3788,
+    "throughput_tps": 75.47
+  },
+  "latency_s": 3.3788,
+  "response_text": "```json\n{\n  \"customer_name\": \"Alice Johnson\",\n  \"order_id\": \"98765\",\n  \"order_date\": \"2026-08-22\",\n  \"item\": \"Quantum Headset\",\n  \"quantity\": 3,\n  \"unit_price\": 150.0,\n  \"total_price\": 450.0\n}\n```",
+  "reasoning_content": "Extracting structured purchase order data from sentence into JSON schema:\n- customer_name: Alice Johnson\n- order_id: 98765\n- order_date: 2026-08-22\n- item: Quantum Headset\n- quantity: 3\n- unit_price: 150.0\n- total_price: 450.0",
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 255,
+    "total_tokens": 344
+  },
+  "full_response": {
+    "id": "chatcmpl-6",
+    "object": "chat.completion",
+    "created": 1787411737,
+    "model": "Qwen3.6-35B-A3B-FP8",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"customer_name\": \"Alice Johnson\",\n  \"order_id\": \"98765\",\n  \"order_date\": \"2026-08-22\",\n  \"item\": \"Quantum Headset\",\n  \"quantity\": 3,\n  \"unit_price\": 150.0,\n  \"total_price\": 450.0\n}\n```",
+          "reasoning_content": "Extracting structured purchase order data from sentence into JSON schema:\n- customer_name: Alice Johnson\n- order_id: 98765\n- order_date: 2026-08-22\n- item: Quantum Headset\n- quantity: 3\n- unit_price: 150.0\n- total_price: 450.0"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 255,
+      "total_tokens": 344
+    }
+  },
+  "query_id": 7,
+  "category": "Structured JSON Extraction",
+  "prompt": "Extract the structured data from this sentence: 'Order #98765 placed by Alice Johnson on 2026-08-22 for 3 units of Quantum Headset at $150 each, total $450.' Return ONLY valid JSON with keys: customer_name, order_id, order_date, item, quantity, unit_price, total_price.",
+  "evaluation": {
+    "accuracy_score_pct": 100.0,
+    "completeness_score_pct": 100.0,
+    "correctness_status": "CORRECT",
+    "verification_checks": [
+      {
+        "check": "Valid JSON Parsing",
+        "passed": true
+      },
+      {
+        "check": "All 7 Required Schema Keys Present",
+        "passed": true
+      },
+      {
+        "check": "Accurate Extracted Values (Alice Johnson, #98765, 3x$150=$450)",
+        "passed": true
+      }
+    ]
+  }
+}
